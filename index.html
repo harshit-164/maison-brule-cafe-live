@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Maison Brûlé — a specialty coffee house serving single-origin pours, slow brunch, and warm hospitality in the heart of the city. Reserve a table, explore the menu, and taste the craft.">
-  <meta name="theme-color" content="#DC2626">
-  <title>Maison Brûlé — Specialty Coffee & Slow Brunch</title>
+  <meta name="description" content="CaffeineZone — specialty coffee, slow brunch and warm rituals. Reserve a table, explore the menu, and taste the craft.">
+  <meta name="theme-color" content="#6F4E37">
+  <title>CaffeineZone — Specialty Coffee & Slow Brunch</title>
 
-  <!-- Google Fonts (from UI/UX Pro Max typography engine: Playfair Display SC + Karla) -->
+  <!-- Google Fonts (UI/UX Pro Max typography: Playfair Display SC + Karla) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Karla:wght@300;400;500;600;700&family=Playfair+Display+SC:wght@400;700;900&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CSS (html-tailwind stack — UI/UX Pro Max default) -->
+  <!-- Tailwind (html-tailwind stack — UI/UX Pro Max default) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -20,16 +20,10 @@
       theme: {
         extend: {
           colors: {
-            primary:   '#DC2626',
-            'primary-dark': '#B91C1C',
-            secondary: '#F87171',
-            cta:       '#A16207',
-            'cta-dark': '#854D0E',
-            background:'#FEF2F2',
-            surface:   '#FFFFFF',
-            foreground:'#450A0A',
-            muted:     '#F0EDF1',
-            borderc:   '#FECACA',
+            white:  '#FFFFFF',
+            black:  '#0A0A0A',
+            brown:  '#6F4E37',
+            'brown-d': '#4A3424',
           },
           fontFamily: {
             heading: ['"Playfair Display SC"', 'serif'],
@@ -41,70 +35,60 @@
     }
   </script>
 
-  <!-- Three-layer design tokens (design-system skill): primitive → semantic → component -->
+  <!-- Three-layer design tokens (design-system skill): primitive → semantic → component. STRICT 3-COLOR SYSTEM -->
   <style>
     :root {
-      /* PRIMITIVE tokens (raw values) */
-      --c-red-600:  #DC2626;
-      --c-red-700:  #B91C1C;
-      --c-red-300:  #F87171;
-      --c-gold-700: #A16207;
-      --c-gold-800: #854D0E;
-      --c-cream:    #FEF2F2;
-      --c-ink:      #450A0A;
-      --c-muted:    #F0EDF1;
-      --c-line:     #FECACA;
-      --c-white:    #FFFFFF;
+      /* PRIMITIVE (only 3 hues: white / black / brown) */
+      --c-white: #FFFFFF;
+      --c-black: #0A0A0A;
+      --c-brown: #6F4E37;
+      --c-brown-d: #4A3424;
 
-      /* SEMANTIC tokens (purpose aliases) */
-      --color-primary:    var(--c-red-600);
-      --color-primary-dk: var(--c-red-700);
-      --color-secondary:  var(--c-red-300);
-      --color-accent:     var(--c-gold-700);
-      --color-accent-dk:  var(--c-gold-800);
-      --color-background: var(--c-cream);
-      --color-surface:    var(--c-white);
-      --color-foreground: var(--c-ink);
-      --color-muted:      var(--c-muted);
-      --color-border:     var(--c-line);
-      --color-ring:       var(--c-red-600);
+      /* SEMANTIC — every value is white / black / brown only (hex or rgba of the 3 hues) */
+      --color-bg:        var(--c-white);
+      --color-surface:   var(--c-white);
+      --color-fg:        var(--c-black);
+      --color-muted:     rgba(111,78,55,0.06);   /* brown tint */
+      --color-border:    rgba(111,78,55,0.18);   /* brown tint */
+      --color-accent:    var(--c-brown);
+      --color-accent-dk: var(--c-brown-d);
+      --color-invert-bg: var(--c-black);
+      --color-invert-fg: var(--c-white);
+      --color-ring:      var(--c-brown);
 
-      /* COMPONENT tokens */
-      --btn-bg:        var(--color-accent);
-      --btn-fg:        var(--c-white);
-      --heading-font:  '"Playfair Display SC"', serif;
-      --body-font:     'Karla', sans-serif;
+      /* COMPONENT */
+      --btn-bg: var(--color-accent);
+      --btn-fg: var(--c-white);
+      --heading-font: '"Playfair Display SC"', serif;
+      --body-font: 'Karla', sans-serif;
 
-      /* Spacing scale (from generated MASTER.md) */
-      --space-xs: 0.25rem; --space-sm: 0.5rem; --space-md: 1rem;
-      --space-lg: 1.5rem;  --space-xl: 2rem;   --space-2xl: 3rem; --space-3xl: 4rem;
+      /* Spacing scale (generated MASTER.md) */
+      --space-md: 1rem; --space-lg: 1.5rem; --space-xl: 2rem; --space-2xl: 3rem; --space-3xl: 4rem;
 
-      /* Shadows */
-      --shadow-sm: 0 1px 2px rgba(0,0,0,.05);
-      --shadow-md: 0 4px 6px rgba(0,0,0,.10);
-      --shadow-lg: 0 10px 15px rgba(0,0,0,.10);
-      --shadow-xl: 0 20px 25px rgba(0,0,0,.15);
+      /* Shadows (neutral, no color) */
+      --shadow-sm: 0 1px 2px rgba(10,10,10,.06);
+      --shadow-md: 0 4px 10px rgba(10,10,10,.08);
+      --shadow-lg: 0 14px 30px rgba(10,10,10,.12);
     }
 
-    /* DARK MODE — semantic layer flips to espresso palette (ui-styling: dark-mode consistency) */
+    /* DARK MODE — invert the 3 hues (espresso on cream text) */
     .dark {
-      --c-cream:    #160A0A;
-      --c-ink:      #FEF2F2;
-      --c-muted:    #241212;
-      --c-line:     #3A1A1A;
-      --c-white:    #211010;
-      --color-background: #160A0A;
-      --color-surface:    #211010;
-      --color-foreground: #FEF2F2;
-      --color-muted:      #2E1616;
-      --color-border:     #3A1A1A;
-      --color-primary:    #EF4444;
+      --color-bg:        var(--c-black);
+      --color-surface:   rgba(255,255,255,0.06);   /* white tint */
+      --color-fg:        var(--c-white);
+      --color-muted:     rgba(255,255,255,0.04);   /* white tint */
+      --color-border:    rgba(255,255,255,0.10);   /* white tint */
+      --color-accent:    #B08968;        /* lighter brown for contrast on black (still brown) */
+      --color-accent-dk: var(--c-brown);
+      --color-invert-bg: var(--c-white);
+      --color-invert-fg: var(--c-black);
+      --color-ring:      #B08968;
     }
 
-    html, body { background: var(--color-background); color: var(--color-foreground); }
+    html, body { background: var(--color-bg); color: var(--color-fg); }
     body { font-family: var(--body-font); }
 
-    /* COMPONENT token usage (design-system skill rules: never hardcode in components) */
+    /* Component tokens (never raw hex in components) */
     .btn-primary {
       background: var(--btn-bg); color: var(--btn-fg);
       padding: 12px 26px; border-radius: 10px; font-weight: 700;
@@ -112,63 +96,58 @@
     }
     .btn-primary:hover { background: var(--color-accent-dk); transform: translateY(-1px); }
     .btn-ghost {
-      background: transparent; color: var(--color-primary);
-      border: 2px solid var(--color-primary); padding: 10px 24px; border-radius: 10px;
+      background: transparent; color: var(--color-fg);
+      border: 2px solid var(--color-fg); padding: 10px 24px; border-radius: 10px;
       font-weight: 700; transition: all 200ms ease; cursor: pointer;
     }
-    .btn-ghost:hover { background: var(--color-primary); color: #fff; }
+    .btn-ghost:hover { background: var(--color-fg); color: var(--color-bg); }
 
-    /* Visible focus for keyboard nav (UX priority 1) */
+    /* Visible focus (UX priority 1) */
     a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
       outline: 3px solid var(--color-ring); outline-offset: 2px; border-radius: 6px;
     }
 
     .reveal { opacity: 0; transform: translateY(14px); }
-    .block-accent { background: var(--color-primary); color: #fff; }
-    .block-gold   { background: var(--color-accent);   color: #fff; }
 
-    /* Animated hero pattern (Vibrant & Block-based: animated patterns, large type) */
+    /* Animated blocks (Vibrant & Block-based: geometric, brown) */
     @keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-14px) } }
     .float { animation: floaty 6s ease-in-out infinite; }
     @keyframes spin-slow { to { transform: rotate(360deg) } }
-    .spin-slow { animation: spin-slow 40s linear infinite; }
+    .spin-slow { animation: spin-slow 42s linear infinite; }
 
-    /* Respect prefers-reduced-motion (UX priority 7) */
+    /* Image reveal (perf: object-fit cover, fixed ratio for CLS=0) */
+    .media { object-fit: cover; width: 100%; height: 100%; display: block; background: var(--color-muted); }
+
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
       .reveal { opacity: 1 !important; transform: none !important; }
+      video { display: none; }   /* reduced-motion users get the poster image instead */
     }
-    .dark .reveal { color: var(--color-foreground); }
+    .dark .reveal { color: var(--color-fg); }
   </style>
 </head>
 
 <body class="antialiased">
 
-  <!-- ============ FLOATING NAVBAR (glassmorphism + logo SVG) ============ -->
-  <nav class="fixed top-3 left-3 right-3 z-50 bg-white/80 dark:bg-[#211010]/80 backdrop-blur-md rounded-2xl shadow-md border border-[var(--color-border)]">
+  <!-- ============ FLOATING NAVBAR ============ -->
+  <nav class="fixed top-3 left-3 right-3 z-50 bg-white/85 dark:bg-black/80 backdrop-blur-md rounded-2xl shadow-md border border-[var(--color-border)]">
     <div class="max-w-7xl mx-auto px-5 py-3 flex items-center justify-between">
-      <a href="#hero" class="flex items-center gap-2 cursor-pointer" aria-label="Maison Brûlé home">
-        <!-- LOGO (design skill: custom SVG mark, no emoji) -->
+      <a href="#hero" class="flex items-center gap-2 cursor-pointer" aria-label="CaffeineZone home">
         <svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <circle cx="24" cy="24" r="22" fill="var(--color-primary)"/>
+          <circle cx="24" cy="24" r="22" fill="var(--color-accent)"/>
           <path d="M16 18h12a6 6 0 010 12h-2" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
           <path d="M28 22c3-1 5 1 5 4s-2 5-5 4" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-          <path d="M18 30c0 3 2 5 5 5s4-2 4-4" stroke="var(--color-accent)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M18 30c0 3 2 5 5 5s4-2 4-4" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
         </svg>
-        <span class="font-heading font-black text-2xl tracking-tight" style="color:var(--color-foreground)">Maison&nbsp;Brûlé</span>
+        <span class="font-heading font-black text-2xl tracking-tight" style="color:var(--color-fg)">CaffeineZone</span>
       </a>
 
       <div class="hidden md:flex items-center gap-8 font-semibold">
-        <a href="#menu"     class="cursor-pointer transition-colors duration-200" style="color:var(--color-foreground)" onmouseover="this.style.color='var(--color-primary)'" onmouseout="this.style.color='var(--color-foreground)'">Menu</a>
-        <a href="#story"    class="cursor-pointer transition-colors duration-200" style="color:var(--color-foreground)" onmouseover="this.style.color='var(--color-primary)'" onmouseout="this.style.color='var(--color-foreground)'">Story</a>
-        <a href="#gallery"  class="cursor-pointer transition-colors duration-200" style="color:var(--color-foreground)" onmouseover="this.style.color='var(--color-primary)'" onmouseout="this.style.color='var(--color-foreground)'">Gallery</a>
-        <a href="#team"     class="cursor-pointer transition-colors duration-200" style="color:var(--color-foreground)" onmouseover="this.style.color='var(--color-primary)'" onmouseout="this.style.color='var(--color-foreground)'">Team</a>
-        <a href="#faq"      class="cursor-pointer transition-colors duration-200" style="color:var(--color-foreground)" onmouseover="this.style.color='var(--color-primary)'" onmouseout="this.style.color='var(--color-foreground)'">FAQ</a>
+        <a href="#menu"    class="cursor-pointer transition-colors duration-200 hover:text-[var(--color-accent)]" style="color:var(--color-fg)">Menu</a>
+        <a href="#story"   class="cursor-pointer transition-colors duration-200 hover:text-[var(--color-accent)]" style="color:var(--color-fg)">Story</a>
+        <a href="#gallery" class="cursor-pointer transition-colors duration-200 hover:text-[var(--color-accent)]" style="color:var(--color-fg)">Gallery</a>
+        <a href="#team"    class="cursor-pointer transition-colors duration-200 hover:text-[var(--color-accent)]" style="color:var(--color-fg)">Team</a>
+        <a href="#faq"     class="cursor-pointer transition-colors duration-200 hover:text-[var(--color-accent)]" style="color:var(--color-fg)">FAQ</a>
       </div>
 
       <div class="flex items-center gap-3">
@@ -182,7 +161,6 @@
         </button>
       </div>
     </div>
-    <!-- Mobile drawer -->
     <div id="mobile-menu" class="md:hidden hidden px-5 pb-4 flex-col gap-3 font-semibold">
       <a href="#menu"    class="cursor-pointer py-2">Menu</a>
       <a href="#story"   class="cursor-pointer py-2">Story</a>
@@ -193,91 +171,80 @@
     </div>
   </nav>
 
-  <!-- ============ HERO (Hero-Centric pattern + Block-based banner) ============ -->
+  <!-- ============ HERO (video background + photo) ============ -->
   <header id="hero" class="relative overflow-hidden pt-32 pb-20 px-4">
-    <!-- Animated decorative blocks (Vibrant & Block-based: geometric shapes) -->
-    <div class="absolute -top-10 -right-10 w-72 h-72 rounded-full bg-[var(--color-secondary)] opacity-30 spin-slow"></div>
-    <div class="absolute bottom-0 -left-16 w-80 h-80 rounded-3xl bg-[var(--color-accent)] opacity-20 float"></div>
+    <!-- Video background (autoplay/muted/loop/playsinline; reduced-motion hides it, poster shows photo) -->
+    <video class="absolute inset-0 w-full h-full media -z-10" autoplay muted loop playsinline
+           poster="assets/images/photo-07.jpg" aria-hidden="true">
+      <source src="assets/videos/video-01.mp4" type="video/mp4">
+    </video>
+    <div class="absolute inset-0 -z-10" style="background:rgba(10,10,10,.55)"></div>
 
     <div class="relative max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-      <div class="reveal">
-        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-bold bg-[var(--color-primary)] text-white mb-6">
+      <div class="reveal text-white">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-bold mb-6" style="background:var(--color-accent)">
           <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L10 14.9 5.2 17l.9-5.4L2.2 7.7l5.4-.8z"/></svg>
           Specialty Coffee · Est. 2019
         </span>
-        <h1 class="font-heading font-black text-5xl md:text-7xl leading-[1.05] mb-6" style="color:var(--color-foreground)">
-          Slow coffee,<br><span style="color:var(--color-primary)">warm</span> <span style="color:var(--color-accent)">rituals.</span>
+        <h1 class="font-heading font-black text-5xl md:text-7xl leading-[1.05] mb-6 text-white">
+          Slow coffee,<br><span style="color:#B08968">warm</span> rituals.
         </h1>
-        <p class="text-lg md:text-xl mb-8 max-w-xl leading-relaxed" style="color:var(--color-foreground); opacity:.8">
+        <p class="text-lg md:text-xl mb-8 max-w-xl leading-relaxed text-white/85">
           A specialty coffee house where single-origin beans meet slow brunch and quiet, considered hospitality. Pull up a chair — the kettle is already on.
         </p>
         <div class="flex flex-col sm:flex-row gap-4">
-          <a href="#reserve" class="btn-primary text-center text-lg">Reserve a Table</a>
-          <a href="#menu" class="btn-ghost text-center text-lg">See the Menu</a>
+          <a href="#reserve" class="btn-primary text-center text-lg" style="background:#fff;color:var(--c-black)">Reserve a Table</a>
+          <a href="#menu" class="btn-ghost text-center text-lg text-white border-white hover:bg-white hover:text-[var(--c-black)]">See the Menu</a>
         </div>
-
-        <dl class="grid grid-cols-3 gap-6 mt-12 max-w-md">
-          <div><dt class="font-heading text-3xl font-bold" style="color:var(--color-primary)">12+</dt><dd class="text-sm font-semibold opacity-70">Single Origins</dd></div>
-          <div><dt class="font-heading text-3xl font-bold" style="color:var(--color-accent)">4.9★</dt><dd class="text-sm font-semibold opacity-70">2,400 Reviews</dd></div>
-          <div><dt class="font-heading text-3xl font-bold" style="color:var(--color-primary)">6yr</dt><dd class="text-sm font-semibold opacity-70">On your block</dd></div>
+        <dl class="grid grid-cols-3 gap-6 mt-12 max-w-md text-white">
+          <div><dt class="font-heading text-3xl font-bold">12+</dt><dd class="text-sm font-semibold text-white/70">Single Origins</dd></div>
+          <div><dt class="font-heading text-3xl font-bold">4.9</dt><dd class="text-sm font-semibold text-white/70">2,400 Reviews</dd></div>
+          <div><dt class="font-heading text-3xl font-bold">6yr</dt><dd class="text-sm font-semibold text-white/70">On your block</dd></div>
         </dl>
       </div>
 
-      <!-- Hero visual block (brand color block, not low-quality stock) -->
+      <!-- Hero photo card (your image, not a placeholder) -->
       <div class="reveal relative">
-        <div class="block-accent rounded-xl3 p-8 shadow-xl rotate-1">
-          <div class="bg-white/10 backdrop-blur rounded-2xl p-6">
-            <div class="flex items-center justify-between mb-6">
-              <span class="font-heading text-2xl font-bold text-white">Today's Pour</span>
-              <svg class="w-8 h-8 text-white float" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8h12a4 4 0 010 8h-1M6 21h8M4 8v8a4 4 0 004 4h4"/></svg>
-            </div>
-            <div class="space-y-4">
-              <div class="flex justify-between items-center border-b border-white/20 pb-3"><span class="text-white font-semibold">Ethiopia · Yirgacheffe</span><span class="text-white/80">Floral · Citrus</span></div>
-              <div class="flex justify-between items-center border-b border-white/20 pb-3"><span class="text-white font-semibold">Colombia · Huila</span><span class="text-white/80">Caramel · Red Apple</span></div>
-              <div class="flex justify-between items-center"><span class="text-white font-semibold">Sumatra · Mandheling</span><span class="text-white/80">Cedar · Dark Choc</span></div>
-            </div>
-            <p class="text-white/80 text-sm mt-6">Roasted in-house · ground to order · brewed by hand.</p>
-          </div>
+        <div class="rounded-xl3 overflow-hidden shadow-xl rotate-1 border-4 border-white">
+          <img class="media aspect-[4/5]" loading="lazy" width="600" height="750"
+               src="assets/images/photo-01.jpg" alt="Cozy CaffeineZone interior with warm lighting and cafe decor">
         </div>
       </div>
     </div>
   </header>
 
-  <!-- ============ BRAND STRIP (brand skill: identity voice) ============ -->
-  <section class="py-6 px-4 bg-[var(--color-foreground)] text-[var(--color-background)]">
+  <!-- ============ BRAND STRIP ============ -->
+  <section class="py-6 px-4" style="background:var(--color-invert-bg); color:var(--color-invert-fg)">
     <p class="max-w-5xl mx-auto text-center font-heading text-lg md:text-xl tracking-wide">
-      "We don't do fast. We do <span style="color:var(--color-secondary)">good</span> — beans sourced with care, brewed with patience, served with a smile."
+      "We don't do fast. We do <span style="color:#B08968">good</span> — beans sourced with care, brewed with patience, served with a smile."
     </p>
   </section>
 
-  <!-- ============ MENU (content-rich, real items) ============ -->
+  <!-- ============ MENU ============ -->
   <section id="menu" class="py-24 px-4">
     <div class="max-w-7xl mx-auto">
       <div class="text-center mb-16 reveal">
-        <h2 class="font-heading font-black text-4xl md:text-5xl mb-4" style="color:var(--color-foreground)">The Menu</h2>
+        <h2 class="font-heading font-black text-4xl md:text-5xl mb-4" style="color:var(--color-fg)">The Menu</h2>
         <p class="text-lg opacity-70 max-w-2xl mx-auto">Seasonal, small-batch, and made to be lingered over. Prices in ₹.</p>
       </div>
-
       <div class="grid md:grid-cols-3 gap-8">
-        <!-- Coffee -->
         <div class="reveal bg-[var(--color-surface)] rounded-xl2 p-8 border border-[var(--color-border)] shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer group">
-          <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-6 transition-colors duration-200" style="background:var(--color-primary); color:#fff">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-6 transition-colors duration-200" style="background:var(--color-accent); color:#fff">
             <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8h12a4 4 0 010 8h-1M6 21h8M4 8v8a4 4 0 004 4h4"/></svg>
           </div>
-          <h3 class="font-heading text-2xl font-bold mb-4" style="color:var(--color-foreground)">Coffee</h3>
+          <h3 class="font-heading text-2xl font-bold mb-4" style="color:var(--color-fg)">Coffee</h3>
           <ul class="space-y-4">
-            <li class="flex justify-between border-b border-[var(--color-border)] pb-3"><span class="font-semibold">Flat White</span><span style="color:var(--color-primary)">₹280</span></li>
-            <li class="flex justify-between border-b border-[var(--color-border)] pb-3"><span class="font-semibold">Pour-over (V60)</span><span style="color:var(--color-primary)">₹320</span></li>
-            <li class="flex justify-between border-b border-[var(--color-border)] pb-3"><span class="font-semibold">Cortado</span><span style="color:var(--color-primary)">₹260</span></li>
-            <li class="flex justify-between"><span class="font-semibold">Cold Brew (12h)</span><span style="color:var(--color-primary)">₹300</span></li>
+            <li class="flex justify-between border-b border-[var(--color-border)] pb-3"><span class="font-semibold">Flat White</span><span style="color:var(--color-accent)">₹280</span></li>
+            <li class="flex justify-between border-b border-[var(--color-border)] pb-3"><span class="font-semibold">Pour-over (V60)</span><span style="color:var(--color-accent)">₹320</span></li>
+            <li class="flex justify-between border-b border-[var(--color-border)] pb-3"><span class="font-semibold">Cortado</span><span style="color:var(--color-accent)">₹260</span></li>
+            <li class="flex justify-between"><span class="font-semibold">Cold Brew (12h)</span><span style="color:var(--color-accent)">₹300</span></li>
           </ul>
         </div>
-        <!-- Brunch -->
         <div class="reveal bg-[var(--color-surface)] rounded-xl2 p-8 border border-[var(--color-border)] shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer group">
-          <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-6" style="background:var(--color-accent); color:#fff">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-6" style="background:var(--color-fg); color:#fff">
             <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M5 8h14M5 8a2 2 0 012-2h10a2 2 0 012 2M5 8v8a2 2 0 002 2h10a2 2 0 002-2V8"/></svg>
           </div>
-          <h3 class="font-heading text-2xl font-bold mb-4" style="color:var(--color-foreground)">Slow Brunch</h3>
+          <h3 class="font-heading text-2xl font-bold mb-4" style="color:var(--color-fg)">Slow Brunch</h3>
           <ul class="space-y-4">
             <li class="flex justify-between border-b border-[var(--color-border)] pb-3"><span class="font-semibold">Sourdough Avo Toast</span><span style="color:var(--color-accent)">₹420</span></li>
             <li class="flex justify-between border-b border-[var(--color-border)] pb-3"><span class="font-semibold">Shakshuka</span><span style="color:var(--color-accent)">₹480</span></li>
@@ -285,67 +252,77 @@
             <li class="flex justify-between"><span class="font-semibold">Granola & Yoghurt</span><span style="color:var(--color-accent)">₹340</span></li>
           </ul>
         </div>
-        <!-- Sweets -->
         <div class="reveal bg-[var(--color-surface)] rounded-xl2 p-8 border border-[var(--color-border)] shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer group">
-          <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-6" style="background:var(--color-foreground); color:#fff">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-6" style="background:var(--color-accent-dk); color:#fff">
             <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2a7 7 0 00-7 7c0 5 3 9 7 13 4-4 7-8 7-13a7 7 0 00-7-7z"/></svg>
           </div>
-          <h3 class="font-heading text-2xl font-bold mb-4" style="color:var(--color-foreground)">Baked Daily</h3>
+          <h3 class="font-heading text-2xl font-bold mb-4" style="color:var(--color-fg)">Baked Daily</h3>
           <ul class="space-y-4">
-            <li class="flex justify-between border-b border-[var(--color-border)] pb-3"><span class="font-semibold">Almond Croissant</span><span style="color:var(--color-foreground)">₹220</span></li>
-            <li class="flex justify-between border-b border-[var(--color-border)] pb-3"><span class="font-semibold">Cinnamon Roll</span><span style="color:var(--color-foreground)">₹240</span></li>
-            <li class="flex justify-between border-b border-[var(--color-border)] pb-3"><span class="font-semibold">Banana Bread</span><span style="color:var(--color-foreground)">₹200</span></li>
-            <li class="flex justify-between"><span class="font-semibold">Sea-salt Cookie</span><span style="color:var(--color-foreground)">₹180</span></li>
+            <li class="flex justify-between border-b border-[var(--color-border)] pb-3"><span class="font-semibold">Almond Croissant</span><span style="color:var(--color-accent)">₹220</span></li>
+            <li class="flex justify-between border-b border-[var(--color-border)] pb-3"><span class="font-semibold">Cinnamon Roll</span><span style="color:var(--color-accent)">₹240</span></li>
+            <li class="flex justify-between border-b border-[var(--color-border)] pb-3"><span class="font-semibold">Banana Bread</span><span style="color:var(--color-accent)">₹200</span></li>
+            <li class="flex justify-between"><span class="font-semibold">Sea-salt Cookie</span><span style="color:var(--color-accent)">₹180</span></li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ BANNER / CTA BLOCK (banner-design skill) ============ -->
+  <!-- ============ CTA BANNER (brown block) ============ -->
   <section class="px-4 py-10">
-    <div class="max-w-7xl mx-auto block-gold rounded-xl3 p-10 md:p-16 text-center shadow-xl reveal">
-      <h2 class="font-heading font-black text-3xl md:text-5xl text-white mb-4">Hungry for the weekend special?</h2>
+    <div class="max-w-7xl mx-auto rounded-xl3 p-10 md:p-16 text-center shadow-xl reveal" style="background:var(--color-accent); color:#fff">
+      <h2 class="font-heading font-black text-3xl md:text-5xl mb-4">Hungry for the weekend special?</h2>
       <p class="text-white/90 text-lg mb-8 max-w-2xl mx-auto">Every Saturday: bottomless brunch + single-origin flight. Seats are limited — book before Friday.</p>
-      <a href="#reserve" class="inline-block bg-white text-[var(--color-accent)] font-bold px-8 py-4 rounded-xl text-lg hover:bg-[var(--color-muted)] transition-colors duration-200 cursor-pointer">Grab the Last Seats</a>
+      <a href="#reserve" class="inline-block bg-white text-[var(--c-black)] font-bold px-8 py-4 rounded-xl text-lg hover:bg-[var(--color-muted)] transition-colors duration-200 cursor-pointer">Grab the Last Seats</a>
     </div>
   </section>
 
-  <!-- ============ STORY / ABOUT (brand + content-rich) ============ -->
+  <!-- ============ STORY (with your video-02) ============ -->
   <section id="story" class="py-24 px-4 bg-[var(--color-surface)]">
     <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-14 items-center">
       <div class="reveal">
-        <h2 class="font-heading font-black text-4xl md:text-5xl mb-6" style="color:var(--color-foreground)">Born from a broken espresso machine</h2>
-        <p class="text-lg leading-relaxed mb-5 opacity-80">Maison Brûlé started in 2019 when founder Aarya Trivedi's café job ended and her home machine kept jamming. She spent a year learning to roast, then opened a nine-seat corner spot with one rule: <strong>nothing rushed, nothing wasted.</strong></p>
+        <h2 class="font-heading font-black text-4xl md:text-5xl mb-6" style="color:var(--color-fg)">Born from a broken espresso machine</h2>
+        <p class="text-lg leading-relaxed mb-5 opacity-80">CaffeineZone started in 2019 when founder Aarya Trivedi's café job ended and her home machine kept jamming. She spent a year learning to roast, then opened a nine-seat corner spot with one rule: <strong>nothing rushed, nothing wasted.</strong></p>
         <p class="text-lg leading-relaxed mb-6 opacity-80">Today we source directly from growers in Coorg, Chikmagalur, and Yirgacheffe, roast weekly in the basement, and compost every ground. The chairs are still the original nine — we just added more rooms.</p>
         <div class="flex flex-wrap gap-3">
-          <span class="px-4 py-2 rounded-full text-sm font-semibold border border-[var(--color-border)]" style="color:var(--color-primary)">Direct Trade</span>
-          <span class="px-4 py-2 rounded-full text-sm font-semibold border border-[var(--color-border)]" style="color:var(--color-primary)">In-house Roastery</span>
-          <span class="px-4 py-2 rounded-full text-sm font-semibold border border-[var(--color-border)]" style="color:var(--color-primary)">Zero-waste Kitchen</span>
+          <span class="px-4 py-2 rounded-full text-sm font-semibold border border-[var(--color-border)]" style="color:var(--color-accent)">Direct Trade</span>
+          <span class="px-4 py-2 rounded-full text-sm font-semibold border border-[var(--color-border)]" style="color:var(--color-accent)">In-house Roastery</span>
+          <span class="px-4 py-2 rounded-full text-sm font-semibold border border-[var(--color-border)]" style="color:var(--color-accent)">Zero-waste Kitchen</span>
         </div>
       </div>
-      <div class="reveal grid grid-cols-2 gap-4">
-        <div class="block-accent rounded-2xl p-6 h-44 flex flex-col justify-end shadow-lg"><span class="text-white font-heading text-xl font-bold">The Roastery</span></div>
-        <div class="block-gold rounded-2xl p-6 h-44 flex flex-col justify-end shadow-lg mt-8"><span class="text-white font-heading text-xl font-bold">Our Growers</span></div>
-        <div class="rounded-2xl p-6 h-44 flex flex-col justify-end shadow-lg mt-8" style="background:var(--color-foreground); color:#fff"><span class="font-heading text-xl font-bold">The Corner</span></div>
-        <div class="rounded-2xl p-6 h-44 flex flex-col justify-end shadow-lg" style="background:var(--color-secondary); color:#fff"><span class="font-heading text-xl font-bold">The Kettle</span></div>
+      <div class="reveal">
+        <div class="rounded-xl3 overflow-hidden shadow-lg border-4 border-white">
+          <video class="media aspect-video" autoplay muted loop playsinline
+                 poster="assets/images/photo-02.jpg" aria-label="Inside the CaffeineZone roastery">
+            <source src="assets/videos/video-02.mp4" type="video/mp4">
+          </video>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ GALLERY (grid showcase) ============ -->
+  <!-- ============ GALLERY (your 9 photos, grid) ============ -->
   <section id="gallery" class="py-24 px-4">
     <div class="max-w-7xl mx-auto">
       <div class="text-center mb-14 reveal">
-        <h2 class="font-heading font-black text-4xl md:text-5xl mb-4" style="color:var(--color-foreground)">Inside the House</h2>
+        <h2 class="font-heading font-black text-4xl md:text-5xl mb-4" style="color:var(--color-fg)">Inside the House</h2>
         <p class="text-lg opacity-70">Warm wood, slow light, and the smell of fresh grounds.</p>
       </div>
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[160px]">
-        <div class="rounded-2xl col-span-2 row-span-2 flex items-end p-5 text-white font-heading text-xl font-bold shadow-md" style="background:linear-gradient(135deg,var(--color-primary),var(--color-accent))">Morning Rush</div>
-        <div class="rounded-2xl flex items-end p-4 text-white font-semibold shadow-md" style="background:var(--color-foreground)">Latte Art</div>
-        <div class="rounded-2xl flex items-end p-4 text-white font-semibold shadow-md" style="background:var(--color-accent)">Brunch Bar</div>
-        <div class="rounded-2xl flex items-end p-4 text-white font-semibold shadow-md" style="background:var(--color-secondary)">The Courtyard</div>
-        <div class="rounded-2xl flex items-end p-4 text-white font-semibold shadow-md" style="background:var(--color-primary)">Roast Day</div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[180px]">
+        <div class="col-span-2 row-span-2 rounded-2xl overflow-hidden shadow-md reveal">
+          <img class="media" loading="lazy" width="600" height="600" src="assets/images/photo-03.jpg" alt="CaffeineZone signature latte art on a ceramic cup"></div>
+        <div class="rounded-2xl overflow-hidden shadow-md reveal">
+          <img class="media" loading="lazy" width="300" height="180" src="assets/images/photo-04.jpg" alt="Evening cafe ambience with warm lighting"></div>
+        <div class="rounded-2xl overflow-hidden shadow-md reveal">
+          <img class="media" loading="lazy" width="300" height="180" src="assets/images/photo-05.jpg" alt="Night aesthetic corner of the cafe"></div>
+        <div class="rounded-2xl overflow-hidden shadow-md reveal">
+          <img class="media" loading="lazy" width="300" height="180" src="assets/images/photo-06.jpg" alt="Cafe interior decoration and seating"></div>
+        <div class="rounded-2xl overflow-hidden shadow-md reveal">
+          <img class="media" loading="lazy" width="300" height="180" src="assets/images/photo-07.jpg" alt="Front of house counter at CaffeineZone"></div>
+        <div class="rounded-2xl overflow-hidden shadow-md reveal">
+          <img class="media" loading="lazy" width="300" height="180" src="assets/images/photo-08.jpg" alt="A cozy cafe date setup by the window"></div>
+        <div class="rounded-2xl overflow-hidden shadow-md reveal">
+          <img class="media" loading="lazy" width="300" height="180" src="assets/images/photo-09.jpg" alt="Fresh coffee cup close-up"></div>
       </div>
     </div>
   </section>
@@ -354,28 +331,28 @@
   <section id="team" class="py-24 px-4 bg-[var(--color-surface)]">
     <div class="max-w-7xl mx-auto">
       <div class="text-center mb-14 reveal">
-        <h2 class="font-heading font-black text-4xl md:text-5xl mb-4" style="color:var(--color-foreground)">The People</h2>
+        <h2 class="font-heading font-black text-4xl md:text-5xl mb-4" style="color:var(--color-fg)">The People</h2>
         <p class="text-lg opacity-70">The hands behind your cup.</p>
       </div>
       <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-8">
         <div class="reveal text-center cursor-pointer">
-          <div class="w-24 h-24 mx-auto rounded-full mb-4 flex items-center justify-center text-2xl font-bold text-white shadow-md" style="background:var(--color-primary)">AT</div>
-          <h3 class="font-heading text-xl font-bold" style="color:var(--color-foreground)">Aarya Trivedi</h3>
+          <div class="w-24 h-24 mx-auto rounded-full mb-4 flex items-center justify-center text-2xl font-bold text-white shadow-md" style="background:var(--color-accent)">AT</div>
+          <h3 class="font-heading text-xl font-bold" style="color:var(--color-fg)">Aarya Trivedi</h3>
           <p class="text-sm opacity-60 font-semibold">Founder & Head Roaster</p>
         </div>
         <div class="reveal text-center cursor-pointer">
-          <div class="w-24 h-24 mx-auto rounded-full mb-4 flex items-center justify-center text-2xl font-bold text-white shadow-md" style="background:var(--color-accent)">RK</div>
-          <h3 class="font-heading text-xl font-bold" style="color:var(--color-foreground)">Rohan Kapoor</h3>
+          <div class="w-24 h-24 mx-auto rounded-full mb-4 flex items-center justify-center text-2xl font-bold text-white shadow-md" style="background:var(--color-fg)">RK</div>
+          <h3 class="font-heading text-xl font-bold" style="color:var(--color-fg)">Rohan Kapoor</h3>
           <p class="text-sm opacity-60 font-semibold">Head Barista</p>
         </div>
         <div class="reveal text-center cursor-pointer">
-          <div class="w-24 h-24 mx-auto rounded-full mb-4 flex items-center justify-center text-2xl font-bold text-white shadow-md" style="background:var(--color-foreground)">MS</div>
-          <h3 class="font-heading text-xl font-bold" style="color:var(--color-foreground)">Meera Singh</h3>
+          <div class="w-24 h-24 mx-auto rounded-full mb-4 flex items-center justify-center text-2xl font-bold text-white shadow-md" style="background:var(--color-accent-dk)">MS</div>
+          <h3 class="font-heading text-xl font-bold" style="color:var(--color-fg)">Meera Singh</h3>
           <p class="text-sm opacity-60 font-semibold">Brunch Chef</p>
         </div>
         <div class="reveal text-center cursor-pointer">
-          <div class="w-24 h-24 mx-auto rounded-full mb-4 flex items-center justify-center text-2xl font-bold text-white shadow-md" style="background:var(--color-secondary)">DV</div>
-          <h3 class="font-heading text-xl font-bold" style="color:var(--color-foreground)">Dev Verma</h3>
+          <div class="w-24 h-24 mx-auto rounded-full mb-4 flex items-center justify-center text-2xl font-bold text-white shadow-md" style="background:var(--color-accent)">DV</div>
+          <h3 class="font-heading text-xl font-bold" style="color:var(--color-fg)">Dev Verma</h3>
           <p class="text-sm opacity-60 font-semibold">Floor & Hospitality</p>
         </div>
       </div>
@@ -386,11 +363,11 @@
   <section class="py-24 px-4">
     <div class="max-w-7xl mx-auto">
       <div class="text-center mb-14 reveal">
-        <h2 class="font-heading font-black text-4xl md:text-5xl mb-4" style="color:var(--color-foreground)">Loved by Regulars</h2>
+        <h2 class="font-heading font-black text-4xl md:text-5xl mb-4" style="color:var(--color-fg)">Loved by Regulars</h2>
       </div>
       <div class="grid md:grid-cols-3 gap-8">
         <div class="reveal bg-[var(--color-surface)] p-8 rounded-xl2 border border-[var(--color-border)] cursor-pointer hover:shadow-lg transition-shadow duration-300">
-          <div class="flex gap-1 mb-4 text-[var(--color-accent)]">
+          <div class="flex gap-1 mb-4" style="color:var(--color-accent)">
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9 2.9c.3-.9 1.6-.9 1.9 0l1 3.3a1 1 0 00.9.7h3.5c.9 0 1.4 1 .7 1.8l-2.8 2a1 1 0 00-.4 1.1l1 3.3c.3.9-.7 1.7-1.5 1.1L12 16.5a1 1 0 00-1.2 0l-2.8 2c-.8.6-1.8-.2-1.5-1.1l1-3.3a1 1 0 00-.4-1.1l-2.8-2c-.7-.8-.2-1.8.7-1.8h3.5a1 1 0 00.9-.7z"/></svg>
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9 2.9c.3-.9 1.6-.9 1.9 0l1 3.3a1 1 0 00.9.7h3.5c.9 0 1.4 1 .7 1.8l-2.8 2a1 1 0 00-.4 1.1l1 3.3c.3.9-.7 1.7-1.5 1.1L12 16.5a1 1 0 00-1.2 0l-2.8 2c-.8.6-1.8-.2-1.5-1.1l1-3.3a1 1 0 00-.4-1.1l-2.8-2c-.7-.8-.2-1.8.7-1.8h3.5a1 1 0 00.9-.7z"/></svg>
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9 2.9c.3-.9 1.6-.9 1.9 0l1 3.3a1 1 0 00.9.7h3.5c.9 0 1.4 1 .7 1.8l-2.8 2a1 1 0 00-.4 1.1l1 3.3c.3.9-.7 1.7-1.5 1.1L12 16.5a1 1 0 00-1.2 0l-2.8 2c-.8.6-1.8-.2-1.5-1.1l1-3.3a1 1 0 00-.4-1.1l-2.8-2c-.7-.8-.2-1.8.7-1.8h3.5a1 1 0 00.9-.7z"/></svg>
@@ -398,11 +375,11 @@
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9 2.9c.3-.9 1.6-.9 1.9 0l1 3.3a1 1 0 00.9.7h3.5c.9 0 1.4 1 .7 1.8l-2.8 2a1 1 0 00-.4 1.1l1 3.3c.3.9-.7 1.7-1.5 1.1L12 16.5a1 1 0 00-1.2 0l-2.8 2c-.8.6-1.8-.2-1.5-1.1l1-3.3a1 1 0 00-.4-1.1l-2.8-2c-.7-.8-.2-1.8.7-1.8h3.5a1 1 0 00.9-.7z"/></svg>
           </div>
           <p class="leading-relaxed mb-6 opacity-80">"Best flat white in the city, hands down. I come for the coffee and stay for the calm."</p>
-          <div class="font-semibold" style="color:var(--color-foreground)">Priya N.</div>
+          <div class="font-semibold" style="color:var(--color-fg)">Priya N.</div>
           <div class="text-sm opacity-50">Regular since 2020</div>
         </div>
         <div class="reveal bg-[var(--color-surface)] p-8 rounded-xl2 border border-[var(--color-border)] cursor-pointer hover:shadow-lg transition-shadow duration-300">
-          <div class="flex gap-1 mb-4 text-[var(--color-accent)]">
+          <div class="flex gap-1 mb-4" style="color:var(--color-accent)">
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9 2.9c.3-.9 1.6-.9 1.9 0l1 3.3a1 1 0 00.9.7h3.5c.9 0 1.4 1 .7 1.8l-2.8 2a1 1 0 00-.4 1.1l1 3.3c.3.9-.7 1.7-1.5 1.1L12 16.5a1 1 0 00-1.2 0l-2.8 2c-.8.6-1.8-.2-1.5-1.1l1-3.3a1 1 0 00-.4-1.1l-2.8-2c-.7-.8-.2-1.8.7-1.8h3.5a1 1 0 00.9-.7z"/></svg>
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9 2.9c.3-.9 1.6-.9 1.9 0l1 3.3a1 1 0 00.9.7h3.5c.9 0 1.4 1 .7 1.8l-2.8 2a1 1 0 00-.4 1.1l1 3.3c.3.9-.7 1.7-1.5 1.1L12 16.5a1 1 0 00-1.2 0l-2.8 2c-.8.6-1.8-.2-1.5-1.1l1-3.3a1 1 0 00-.4-1.1l-2.8-2c-.7-.8-.2-1.8.7-1.8h3.5a1 1 0 00.9-.7z"/></svg>
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9 2.9c.3-.9 1.6-.9 1.9 0l1 3.3a1 1 0 00.9.7h3.5c.9 0 1.4 1 .7 1.8l-2.8 2a1 1 0 00-.4 1.1l1 3.3c.3.9-.7 1.7-1.5 1.1L12 16.5a1 1 0 00-1.2 0l-2.8 2c-.8.6-1.8-.2-1.5-1.1l1-3.3a1 1 0 00-.4-1.1l-2.8-2c-.7-.8-.2-1.8.7-1.8h3.5a1 1 0 00.9-.7z"/></svg>
@@ -410,11 +387,11 @@
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9 2.9c.3-.9 1.6-.9 1.9 0l1 3.3a1 1 0 00.9.7h3.5c.9 0 1.4 1 .7 1.8l-2.8 2a1 1 0 00-.4 1.1l1 3.3c.3.9-.7 1.7-1.5 1.1L12 16.5a1 1 0 00-1.2 0l-2.8 2c-.8.6-1.8-.2-1.5-1.1l1-3.3a1 1 0 00-.4-1.1l-2.8-2c-.7-.8-.2-1.8.7-1.8h3.5a1 1 0 00.9-.7z"/></svg>
           </div>
           <p class="leading-relaxed mb-6 opacity-80">"The weekend brunch flight is unreal. We book a month ahead now — no joke."</p>
-          <div class="font-semibold" style="color:var(--color-foreground)">Kabir M.</div>
+          <div class="font-semibold" style="color:var(--color-fg)">Kabir M.</div>
           <div class="text-sm opacity-50">Weekend regular</div>
         </div>
         <div class="reveal bg-[var(--color-surface)] p-8 rounded-xl2 border border-[var(--color-border)] cursor-pointer hover:shadow-lg transition-shadow duration-300">
-          <div class="flex gap-1 mb-4 text-[var(--color-accent)]">
+          <div class="flex gap-1 mb-4" style="color:var(--color-accent)">
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9 2.9c.3-.9 1.6-.9 1.9 0l1 3.3a1 1 0 00.9.7h3.5c.9 0 1.4 1 .7 1.8l-2.8 2a1 1 0 00-.4 1.1l1 3.3c.3.9-.7 1.7-1.5 1.1L12 16.5a1 1 0 00-1.2 0l-2.8 2c-.8.6-1.8-.2-1.5-1.1l1-3.3a1 1 0 00-.4-1.1l-2.8-2c-.7-.8-.2-1.8.7-1.8h3.5a1 1 0 00.9-.7z"/></svg>
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9 2.9c.3-.9 1.6-.9 1.9 0l1 3.3a1 1 0 00.9.7h3.5c.9 0 1.4 1 .7 1.8l-2.8 2a1 1 0 00-.4 1.1l1 3.3c.3.9-.7 1.7-1.5 1.1L12 16.5a1 1 0 00-1.2 0l-2.8 2c-.8.6-1.8-.2-1.5-1.1l1-3.3a1 1 0 00-.4-1.1l-2.8-2c-.7-.8-.2-1.8.7-1.8h3.5a1 1 0 00.9-.7z"/></svg>
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9 2.9c.3-.9 1.6-.9 1.9 0l1 3.3a1 1 0 00.9.7h3.5c.9 0 1.4 1 .7 1.8l-2.8 2a1 1 0 00-.4 1.1l1 3.3c.3.9-.7 1.7-1.5 1.1L12 16.5a1 1 0 00-1.2 0l-2.8 2c-.8.6-1.8-.2-1.5-1.1l1-3.3a1 1 0 00-.4-1.1l-2.8-2c-.7-.8-.2-1.8.7-1.8h3.5a1 1 0 00.9-.7z"/></svg>
@@ -422,81 +399,81 @@
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9 2.9c.3-.9 1.6-.9 1.9 0l1 3.3a1 1 0 00.9.7h3.5c.9 0 1.4 1 .7 1.8l-2.8 2a1 1 0 00-.4 1.1l1 3.3c.3.9-.7 1.7-1.5 1.1L12 16.5a1 1 0 00-1.2 0l-2.8 2c-.8.6-1.8-.2-1.5-1.1l1-3.3a1 1 0 00-.4-1.1l-2.8-2c-.7-.8-.2-1.8.7-1.8h3.5a1 1 0 00.9-.7z"/></svg>
           </div>
           <p class="leading-relaxed mb-6 opacity-80">"They remember my order. That's not a café, that's a home away from home."</p>
-          <div class="font-semibold" style="color:var(--color-foreground)">Sana D.</div>
+          <div class="font-semibold" style="color:var(--color-fg)">Sana D.</div>
           <div class="text-sm opacity-50">Neighbour</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ RESERVATION (forms UX: visible labels, validation) ============ -->
+  <!-- ============ RESERVATION ============ -->
   <section id="reserve" class="py-24 px-4 bg-[var(--color-surface)]">
     <div class="max-w-3xl mx-auto">
       <div class="text-center mb-12 reveal">
-        <h2 class="font-heading font-black text-4xl md:text-5xl mb-4" style="color:var(--color-foreground)">Book a Table</h2>
+        <h2 class="font-heading font-black text-4xl md:text-5xl mb-4" style="color:var(--color-fg)">Book a Table</h2>
         <p class="text-lg opacity-70">Tables open 8am–10pm. We'll confirm by message within the hour.</p>
       </div>
       <form id="reserve-form" class="reveal space-y-6" novalidate>
         <div class="grid sm:grid-cols-2 gap-6">
           <div>
             <label for="r-name" class="block font-semibold mb-2">Full name</label>
-            <input id="r-name" name="name" type="text" required class="w-full px-4 py-3 rounded-xl border border-[var(--color-border)] text-base focus:border-[var(--color-primary)] focus:outline-none focus:ring-2" style="background:var(--color-background)" placeholder="Aarya Trivedi">
-            <p class="text-[var(--color-primary)] text-sm mt-1 hidden" data-err="r-name">Please enter your name.</p>
+            <input id="r-name" name="name" type="text" required class="w-full px-4 py-3 rounded-xl border border-[var(--color-border)] text-base focus:border-[var(--color-accent)] focus:outline-none focus:ring-2" style="background:var(--color-bg)" placeholder="Aarya Trivedi">
+            <p class="text-[var(--color-accent)] text-sm mt-1 hidden" data-err="r-name">Please enter your name.</p>
           </div>
           <div>
             <label for="r-phone" class="block font-semibold mb-2">Phone</label>
-            <input id="r-phone" name="phone" type="tel" required class="w-full px-4 py-3 rounded-xl border border-[var(--color-border)] text-base focus:border-[var(--color-primary)] focus:outline-none focus:ring-2" style="background:var(--color-background)" placeholder="+91 98xxx xxxxx">
-            <p class="text-[var(--color-primary)] text-sm mt-1 hidden" data-err="r-phone">Enter a valid 10-digit number.</p>
+            <input id="r-phone" name="phone" type="tel" required class="w-full px-4 py-3 rounded-xl border border-[var(--color-border)] text-base focus:border-[var(--color-accent)] focus:outline-none focus:ring-2" style="background:var(--color-bg)" placeholder="+91 98xxx xxxxx">
+            <p class="text-[var(--color-accent)] text-sm mt-1 hidden" data-err="r-phone">Enter a valid 10-digit number.</p>
           </div>
           <div>
             <label for="r-date" class="block font-semibold mb-2">Date</label>
-            <input id="r-date" name="date" type="date" required class="w-full px-4 py-3 rounded-xl border border-[var(--color-border)] text-base focus:border-[var(--color-primary)] focus:outline-none focus:ring-2" style="background:var(--color-background)">
-            <p class="text-[var(--color-primary)] text-sm mt-1 hidden" data-err="r-date">Pick a date.</p>
+            <input id="r-date" name="date" type="date" required class="w-full px-4 py-3 rounded-xl border border-[var(--color-border)] text-base focus:border-[var(--color-accent)] focus:outline-none focus:ring-2" style="background:var(--color-bg)">
+            <p class="text-[var(--color-accent)] text-sm mt-1 hidden" data-err="r-date">Pick a date.</p>
           </div>
           <div>
             <label for="r-guests" class="block font-semibold mb-2">Guests</label>
-            <select id="r-guests" name="guests" class="w-full px-4 py-3 rounded-xl border border-[var(--color-border)] text-base focus:border-[var(--color-primary)] focus:outline-none focus:ring-2" style="background:var(--color-background)">
+            <select id="r-guests" name="guests" class="w-full px-4 py-3 rounded-xl border border-[var(--color-border)] text-base focus:border-[var(--color-accent)] focus:outline-none focus:ring-2" style="background:var(--color-bg)">
               <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5+</option>
             </select>
           </div>
         </div>
         <div>
           <label for="r-notes" class="block font-semibold mb-2">Notes <span class="opacity-50 font-normal">(optional)</span></label>
-          <textarea id="r-notes" name="notes" rows="3" class="w-full px-4 py-3 rounded-xl border border-[var(--color-border)] text-base focus:border-[var(--color-primary)] focus:outline-none focus:ring-2" style="background:var(--color-background)" placeholder="Anniversary, allergies, window seat…"></textarea>
+          <textarea id="r-notes" name="notes" rows="3" class="w-full px-4 py-3 rounded-xl border border-[var(--color-border)] text-base focus:border-[var(--color-accent)] focus:outline-none focus:ring-2" style="background:var(--color-bg)" placeholder="Anniversary, allergies, window seat…"></textarea>
         </div>
         <button type="submit" class="btn-primary w-full text-lg">Request Reservation</button>
-        <p id="r-success" class="hidden text-center font-semibold" style="color:var(--color-accent)">Thank you — we'll message you shortly to confirm. ☕ (icon shown as text only)</p>
+        <p id="r-success" class="hidden text-center font-semibold" style="color:var(--color-accent)">Thank you — we'll message you shortly to confirm.</p>
       </form>
     </div>
   </section>
 
-  <!-- ============ FAQ (accordion) ============ -->
+  <!-- ============ FAQ ============ -->
   <section id="faq" class="py-24 px-4">
     <div class="max-w-3xl mx-auto">
       <div class="text-center mb-12 reveal">
-        <h2 class="font-heading font-black text-4xl md:text-5xl mb-4" style="color:var(--color-foreground)">Good to Know</h2>
+        <h2 class="font-heading font-black text-4xl md:text-5xl mb-4" style="color:var(--color-fg)">Good to Know</h2>
       </div>
       <div class="space-y-4 reveal">
         <details class="group bg-[var(--color-surface)] rounded-xl2 border border-[var(--color-border)] p-5 cursor-pointer" open>
-          <summary class="font-semibold text-lg list-none flex justify-between items-center" style="color:var(--color-foreground)">Do you have vegan options?
+          <summary class="font-semibold text-lg list-none flex justify-between items-center" style="color:var(--color-fg)">Do you have vegan options?
             <svg class="w-5 h-5 transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
           </summary>
           <p class="mt-3 opacity-75 leading-relaxed">Yes — oat, almond, and soy milks are free, and most brunch dishes can be made plant-based on request.</p>
         </details>
         <details class="group bg-[var(--color-surface)] rounded-xl2 border border-[var(--color-border)] p-5 cursor-pointer">
-          <summary class="font-semibold text-lg list-none flex justify-between items-center" style="color:var(--color-foreground)">Can I work from here?
+          <summary class="font-semibold text-lg list-none flex justify-between items-center" style="color:var(--color-fg)">Can I work from here?
             <svg class="w-5 h-5 transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
           </summary>
           <p class="mt-3 opacity-75 leading-relaxed">Absolutely. Free Wi-Fi, plenty of sockets, and bottomless filter coffee for ₹199 if you're camping for the day.</p>
         </details>
         <details class="group bg-[var(--color-surface)] rounded-xl2 border border-[var(--color-border)] p-5 cursor-pointer">
-          <summary class="font-semibold text-lg list-none flex justify-between items-center" style="color:var(--color-foreground)">Do you roast your own beans?
+          <summary class="font-semibold text-lg list-none flex justify-between items-center" style="color:var(--color-fg)">Do you roast your own beans?
             <svg class="w-5 h-5 transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
           </summary>
           <p class="mt-3 opacity-75 leading-relaxed">We do — small batches every week in the basement roastery. Retail bags are available at the counter.</p>
         </details>
         <details class="group bg-[var(--color-surface)] rounded-xl2 border border-[var(--color-border)] p-5 cursor-pointer">
-          <summary class="font-semibold text-lg list-none flex justify-between items-center" style="color:var(--color-foreground)">Is the space pet-friendly?
+          <summary class="font-semibold text-lg list-none flex justify-between items-center" style="color:var(--color-fg)">Is the space pet-friendly?
             <svg class="w-5 h-5 transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
           </summary>
           <p class="mt-3 opacity-75 leading-relaxed">Well-behaved dogs are welcome on the courtyard. We keep a water bowl by the door.</p>
@@ -506,21 +483,21 @@
   </section>
 
   <!-- ============ CONTACT / FOOTER ============ -->
-  <footer id="contact" class="bg-[var(--color-foreground)] text-[var(--color-background)] py-16 px-4">
+  <footer id="contact" class="py-16 px-4" style="background:var(--color-invert-bg); color:var(--color-invert-fg)">
     <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-10">
       <div>
         <div class="flex items-center gap-2 mb-4">
-          <svg width="30" height="30" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="var(--color-primary)"/><path d="M16 18h12a6 6 0 010 12h-2" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M28 22c3-1 5 1 5 4s-2 5-5 4" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M18 30c0 3 2 5 5 5s4-2 4-4" stroke="var(--color-accent)" stroke-width="3" stroke-linecap="round"/></svg>
-          <span class="font-heading font-black text-2xl">Maison Brûlé</span>
+          <svg width="30" height="30" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="var(--color-accent)"/><path d="M16 18h12a6 6 0 010 12h-2" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M28 22c3-1 5 1 5 4s-2 5-5 4" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M18 30c0 3 2 5 5 5s4-2 4-4" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+          <span class="font-heading font-black text-2xl">CaffeineZone</span>
         </div>
         <p class="opacity-70 leading-relaxed">Slow coffee and warm rituals since 2019. Roasted in-house, served with a smile.</p>
       </div>
       <div>
         <h4 class="font-semibold mb-4 text-white">Visit</h4>
         <ul class="space-y-3 opacity-70">
-          <li class="flex gap-2 items-start"><svg class="w-5 h-5 mt-0.5 text-[var(--color-secondary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.5-7-11a7 7 0 0114 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>12 Chamiers Road, Chennai</li>
-          <li class="flex gap-2 items-center"><svg class="w-5 h-5 text-[var(--color-secondary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg>8am – 10pm, daily</li>
-          <li class="flex gap-2 items-center"><svg class="w-5 h-5 text-[var(--color-secondary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h2l2 5-2 1a12 12 0 005 5l1-2 5 2v2a2 2 0 01-2 2A16 16 0 013 5z"/></svg>+91 98400 12345</li>
+          <li class="flex gap-2 items-start"><svg class="w-5 h-5 mt-0.5" style="color:#B08968" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.5-7-11a7 7 0 0114 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>12 Chamiers Road, Chennai</li>
+          <li class="flex gap-2 items-center"><svg class="w-5 h-5" style="color:#B08968" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg>8am – 10pm, daily</li>
+          <li class="flex gap-2 items-center"><svg class="w-5 h-5" style="color:#B08968" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h2l2 5-2 1a12 12 0 005 5l1-2 5 2v2a2 2 0 01-2 2A16 16 0 013 5z"/></svg>+91 98400 12345</li>
         </ul>
       </div>
       <div>
@@ -542,21 +519,18 @@
       </div>
     </div>
     <div class="max-w-7xl mx-auto border-t border-white/10 mt-10 pt-6 flex flex-col md:flex-row justify-between items-center gap-3 opacity-50 text-sm">
-      <p>© 2026 Maison Brûlé. All rights reserved.</p>
-      <p>Built with the UI/UX Pro Max methodology — design system, tokens &amp; accessibility-first.</p>
+      <p>© 2026 CaffeineZone. All rights reserved.</p>
+      <p>Built with the UI/UX Pro Max methodology — 3-color system, design tokens &amp; accessibility-first.</p>
     </div>
   </footer>
 
-  <!-- Back to top -->
-  <button id="to-top" aria-label="Back to top" class="fixed bottom-5 right-5 z-50 p-3 rounded-full shadow-lg text-white cursor-pointer hidden" style="background:var(--color-primary)">
+  <button id="to-top" aria-label="Back to top" class="fixed bottom-5 right-5 z-50 p-3 rounded-full shadow-lg text-white cursor-pointer hidden" style="background:var(--color-accent)">
     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M5 12l7-7 7 7"/></svg>
   </button>
 
-  <!-- ============ SCRIPTS: GSAP (motion), theme, menu, form, reveal ============ -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script>
-    // ---- Theme toggle (ui-styling: dark-mode consistency) ----
     const root = document.documentElement;
     const tBtn = document.getElementById('theme-toggle');
     const moon = document.getElementById('icon-moon');
@@ -565,12 +539,11 @@
       root.classList.toggle('dark', dark);
       moon.classList.toggle('hidden', dark);
       sun.classList.toggle('hidden', !dark);
-      try { localStorage.setItem('mb-theme', dark ? 'dark' : 'light'); } catch(e){}
+      try { localStorage.setItem('cz-theme', dark ? 'dark' : 'light'); } catch(e){}
     }
-    try { applyTheme(localStorage.getItem('mb-theme') === 'dark'); } catch(e){}
+    try { applyTheme(localStorage.getItem('cz-theme') === 'dark'); } catch(e){}
     tBtn.addEventListener('click', () => applyTheme(!root.classList.contains('dark')));
 
-    // ---- Mobile menu ----
     const menuBtn = document.getElementById('menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     menuBtn.addEventListener('click', () => {
@@ -581,11 +554,9 @@
       mobileMenu.classList.add('hidden'); menuBtn.setAttribute('aria-expanded','false');
     }));
 
-    // ---- Back to top ----
     const toTop = document.getElementById('to-top');
     window.addEventListener('scroll', () => toTop.classList.toggle('hidden', window.scrollY < 500));
 
-    // ---- Reservation form (inline validation, UX priority 8) ----
     document.getElementById('reserve-form').addEventListener('submit', (e) => {
       e.preventDefault();
       let ok = true;
@@ -600,19 +571,14 @@
         if (!fn(el.value)) { ok = false; err.classList.remove('hidden'); el.focus(); }
         else err.classList.add('hidden');
       });
-      if (ok) {
-        document.getElementById('r-success').classList.remove('hidden');
-        e.target.reset();
-      }
+      if (ok) { document.getElementById('r-success').classList.remove('hidden'); e.target.reset(); }
     });
 
-    // ---- GSAP scroll reveals (motion tier: Subtle, y 8-16px, power1.out) ----
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (window.gsap && !reduce) {
       gsap.registerPlugin(ScrollTrigger);
       gsap.utils.toArray('.reveal').forEach((el) => {
-        gsap.fromTo(el,
-          { opacity: 0, y: 14 },
+        gsap.fromTo(el, { opacity: 0, y: 14 },
           { opacity: 1, y: 0, duration: 0.4, ease: 'power1.out',
             scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: 'play none none reverse' } });
       });
